@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MomPrompt – Your AI Superpower Starts Here</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #6B3FA0;
+      --purple-dark: #4e2d7a;
+      --purple-light: #f3ecff;
+      --orange: #F5A623;
+      --orange-light: #fff8ed;
+      --white: #ffffff;
+      --gray-50: #fafafa;
+      --gray-100: #f4f4f5;
+      --gray-200: #e4e4e7;
+      --gray-600: #52525b;
+      --gray-800: #27272a;
+      --gray-900: #18181b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--gray-800);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--purple), var(--orange));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--purple);
+    }
+    .nav-cta {
+      background: var(--purple);
+      color: var(--white);
+      border: none;
+      padding: 9px 22px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--purple-dark); transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      padding-top: 100px;
+      background: linear-gradient(160deg, #faf5ff 0%, #fff8ed 50%, #faf5ff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(107,63,160,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(245,166,35,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px 100px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--orange-light);
+      border: 1px solid rgba(245,166,35,0.35);
+      color: #b97c00;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--gray-900);
+      margin-bottom: 20px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--purple), #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--orange);
+      -webkit-text-fill-color: var(--orange);
+    }
+    .hero-desc {
+      font-size: 17px;
+      color: var(--gray-600);
+      margin-bottom: 36px;
+      line-height: 1.75;
+    }
+    .hero-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-form input[type="email"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 14px 18px;
+      border: 2px solid var(--gray-200);
+      border-radius: 50px;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+      background: var(--white);
+    }
+    .hero-form input[type="email"]:focus { border-color: var(--purple); }
+    .hero-form button {
+      background: linear-gradient(135deg, var(--purple), #8b5cf6);
+      color: var(--white);
+      border: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(107,63,160,0.35);
+    }
+    .hero-form button:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(107,63,160,0.45); }
+    .hero-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--gray-600);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    .hero-stat strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--purple);
+    }
+    .hero-stat span {
+      font-size: 12px;
+      color: var(--gray-600);
+      font-weight: 500;
+    }
+
+    /* HERO VISUAL */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+    .mockup-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 18px 22px;
+      box-shadow: 0 4px 24px rgba(107,63,160,0.1);
+      border: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.3s;
+    }
+    .mockup-card:hover { transform: translateX(4px); }
+    .mockup-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .mockup-icon.purple { background: var(--purple-light); }
+    .mockup-icon.orange { background: var(--orange-light); }
+    .mockup-icon.green { background: #f0fdf4; }
+    .mockup-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 2px;
+    }
+    .mockup-sub {
+      font-size: 12px;
+      color: var(--gray-600);
+    }
+    .mockup-pill {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+    .pill-purple { background: var(--purple-light); color: var(--purple); }
+    .pill-orange { background: var(--orange-light); color: #b97c00; }
+    .pill-green { background: #f0fdf4; color: #166534; }
+
+    /* TRUSTED BY */
+    .trust-bar {
+      background: var(--white);
+      border-top: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 22px 24px;
+    }
+    .trust-bar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .trust-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .trust-items {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-600);
+    }
+    .trust-item .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    /* SECTIONS */
+    section { padding: 90px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--purple);
+      background: var(--purple-light);
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--gray-900);
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 17px;
+      color: var(--gray-600);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+    .section-header { margin-bottom: 56px; }
+
+    /* FEATURES */
+    .features-section { background: var(--gray-50); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--orange));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(107,63,160,0.12);
+      border-color: var(--purple);
+    }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .feature-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 10px;
+    }
+    .feature-desc {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+
+    /* HOW IT WORKS */
+    .how-section { background: var(--white); }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 44px;
+      left: calc(16.66% + 44px);
+      right: calc(16.66% + 44px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--orange));
+      z-index: 0;
+    }
+    .step-card {
+      text-align: center;
+      padding: 0 32px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-number {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), #8b5cf6);
+      color: var(--white);
+      font-size: 30px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      box-shadow: 0 8px 24px rgba(107,63,160,0.3);
+      font-family: 'Playfair Display', serif;
+    }
+    .step-card:nth-child(2) .step-number {
+      background: linear-gradient(135deg, #8b5cf6, var(--orange));
+    }
+    .step-card:nth-child(3) .step-number {
+      background: linear-gradient(135deg, var(--orange), #f97316);
+    }
+    .step-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 10px;
+    }
+    .step-desc {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+
+    /* SOCIAL PROOF */
+    .proof-section { background: linear-gradient(160deg, #faf5ff, #fff8ed); }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 0;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(107,63,160,0.08);
+      border: 1px solid rgba(107,63,160,0.1);
+      transition: transform 0.25s;
+    }
+    .testimonial-card:hover { transform: translateY(-4px); }
+    .stars {
+      color: var(--orange);
+      font-size: 16px;
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+    .testimonial-text {
+      font-size: 15px;
+      color: var(--gray-700, #3f3f46);
+      line-height: 1.75;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .testimonial-text::before { content: '\201C'; }
+    .testimonial-text::after { content: '\201D'; }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--gray-900);
+    }
+    .author-role {
+      font-size: 12px;
+      color: var(--gray-600);
+    }
+    .proof-numbers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+    .proof-number-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      border: 1px solid rgba(107,63,160,0.1);
+    }
+    .proof-number-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--purple);
+      margin-bottom: 6px;
+    }
+    .proof-number-label {
+      font-size: 13px;
+      color: var(--gray-600);
+      font-weight: 500;
+    }
+
+    /* CTA BOTTOM */
+    .cta-section {
+      background: linear-gradient(135deg, var(--purple), #5b21b6);
+      padding: 90px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '✨';
+      position: absolute;
+      font-size: 200px;
+      opacity: 0.05;
+      top: -40px; right: 80px;
+    }
+    .cta-section::after {
+      content: '🤖';
+      position: absolute;
+      font-size: 150px;
+      opacity: 0.05;
+      bottom: -30px; left: 80px;
+    }
+    .cta-inner {
+      max-width: 620px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-inner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .cta-inner p {
+      color: rgba(255,255,255,0.8);
+      font-size: 17px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .cta-form {
+      display: flex;
+      gap: 10px;
+      max-width: 480px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .cta-form input[type="email"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 50px;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      background: rgba(255,255,255,0.15);
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    .cta-form input[type="email"]::placeholder { color: rgba(255,255,255,0.6); }
+    .cta-form input[type="email"]:focus { border-color: var(--orange); background: rgba(255,255,255,0.2); }
+    .cta-form button {
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      padding: 15px 28px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(245,166,35,0.4);
+    }
+    .cta-form button:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,166,35,0.5); }
+    .cta-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--gray-900);
+      color: rgba(255,255,255,0.7);
+      padding: 48px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-logo .logo-text { color: var(--white); }
+    .footer-tagline {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 8px;
+      max-width: 220px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--orange); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+    }
+    .powered-by {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+    }
+    .powered-by a {
+      color: var(--orange);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .powered-by a:hover { text-decoration: underline; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { order: -1; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .proof-grid { grid-template-columns: repeat(2, 1fr); }
+      .proof-numbers { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: 1fr; gap: 40px; }
+      .steps-grid::before { display: none; }
+      .step-card { padding: 0; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 60px 16px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .proof-grid { grid-template-columns: 1fr; }
+      .proof-numbers { grid-template-columns: repeat(2, 1fr); }
+      .hero-inner { padding: 60px 16px 80px; }
+      .hero-stats { gap: 20px; }
+      .footer-links { gap: 32px; }
+      .footer-top { flex-direction: column; }
+    }
+
+    /* ANIMATIONS */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .mockup-card:nth-child(1) { animation: float 4s ease-in-out infinite; }
+    .mockup-card:nth-child(2) { animation: float 4s ease-in-out infinite 1.3s; }
+    .mockup-card:nth-child(3) { animation: float 4s ease-in-out infinite 2.6s; }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-mark">✨</div>
+        <span class="logo-text">MomPrompt</span>
+      </a>
+      <a href="#join" class="nav-cta">Join Free →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">🚀 Built for busy moms, by moms</div>
+        <h1>Your <span>AI Superpower</span><br/>starts <em>here</em></h1>
+        <p class="hero-desc">
+          Bite-sized AI lessons, real-mom playbooks, and a thriving community — designed to fit into the pockets of time your life actually allows. No jargon. No overwhelm. Just results.
+        </p>
+        <form class="hero-form" id="hero-form">
+          <input type="email" placeholder="Enter your email address" required />
+          <button type="submit">Start Learning Free ✨</button>
+        </form>
+        <p class="hero-note">🔒 No credit card required. Unsubscribe anytime.</p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>12,000+</strong>
+            <span>Moms enrolled</span>
+          </div>
+          <div class="hero-stat">
+            <strong>5 min</strong>
+            <span>Per lesson</span>
+          </div>
+          <div class="hero-stat">
+            <strong>4.9★</strong>
+            <span>Community rating</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="mockup-card">
+          <div class="mockup-icon purple">⏱️</div>
+          <div>
+            <div class="mockup-label">Today's Nap Time Lesson</div>
+            <div class="mockup-sub">How to use AI for meal planning in 5 min</div>
+          </div>
+          <span class="mockup-pill pill-purple">New</span>
+        </div>
+        <div class="mockup-card">
+          <div class="mockup-icon orange">💰</div>
+          <div>
+            <div class="mockup-label">Side Hustle Track — Day 3</div>
+            <div class="mockup-sub">Write your first AI-powered sales page</div>
+          </div>
+          <span class="mockup-pill pill-orange">In Progress</span>
+        </div>
+        <div class="mockup-card">
+          <div class="mockup-icon green">💬</div>
+          <div>
+            <div class="mockup-label">Community Win 🎉</div>
+            <div class="mockup-sub">"I landed my first client using AI tools from Day 5!"</div>
+          </div>
+          <span class="mockup-pill pill-green">Trending</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <span class="trust-label">Trusted by moms who are</span>
+      <div class="trust-items">
+        <span class="trust-item"><span class="dot"></span>Saving 3+ hours a week</span>
+        <span class="trust-item"><span class="dot"></span>Launching side hustles</span>
+        <span class="trust-item"><span class="dot"></span>Getting promoted</span>
+        <span class="trust-item"><span class="dot"></span>Homeschooling smarter</span>
+        <span class="trust-item"><span class="dot"></span>Future-proofing careers</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="section-inner">
+      <div class="section-header fade-in">
+        <div class="section-tag">✨ Everything you need</div>
+        <h2 class="section-title">Six ways MomPrompt<br/>works for your life</h2>
+        <p class="section-subtitle">Each feature is thoughtfully designed around one truth: your time is precious, and every minute you spend here should count.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card fade-in">
+          <span class="feature-icon">⏱️</span>
+          <h3 class="feature-title">Nap Time Lessons</h3>
+          <p class="feature-desc">Bite-sized 5-10 minute video and interactive lessons designed to fit into the cracks of a busy mom's day. Each lesson teaches one practical AI skill you can use immediately.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-icon">📋</span>
+          <h3 class="feature-title">Mom Life AI Playbooks</h3>
+          <p class="feature-desc">Ready-to-use prompt templates and workflows for real mom tasks: meal planning, budgeting, homework help, content creation, side hustle launch, and more.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-icon">🛤️</span>
+          <h3 class="feature-title">Skill Tracks</h3>
+          <p class="feature-desc">Structured learning paths like 'AI for Side Hustles,' 'AI Productivity for Working Moms,' 'AI-Powered Parenting,' and 'Freelance with AI' — with certificates of completion.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-icon">💬</span>
+          <h3 class="feature-title">MomPrompt Community</h3>
+          <p class="feature-desc">A private, supportive space where moms share their AI wins, ask questions, find accountability partners, and get inspired by what other moms are building with AI.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-icon">📩</span>
+          <h3 class="feature-title">Weekly AI Drop</h3>
+          <p class="feature-desc">Every week, get a curated email with the latest AI tools, trending prompts, and real stories of moms using AI — so you stay current without doomscrolling tech news.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-icon">🧪</span>
+          <h3 class="feature-title">AI Playground</h3>
+          <p class="feature-desc">A safe, guided sandbox where beginners can practice prompting ChatGPT, generating images, and automating tasks — with built-in hints and encouragement, zero intimidation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="section-inner">
+      <div class="section-header fade-in" style="text-align:center;">
+        <div class="section-tag">🗺️ Simple as 1-2-3</div>
+        <h2 class="section-title">How MomPrompt works</h2>
+        <p class="section-subtitle" style="margin:0 auto;">We built MomPrompt to be the easiest, most practical path from "AI curious" to "AI confident" — without turning your life upside down.</p>
+      </div>
+      <div class="steps-grid fade-in">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3 class="step-title">Join Free in 30 Seconds</h3>
+          <p class="step-desc">Drop your email, choose your first Skill Track, and immediately unlock your first three Nap Time Lessons. No credit card, no overwhelm — just a warm welcome and your first win.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3 class="step-title">Learn in Micro-Doses</h3>
+          <p class="step-desc">Open one 5-10 minute lesson whenever you have a pocket of time. During school drop-off, nap time, or after bedtime. Use the AI Playground to practice, then grab a Playbook to apply it immediately.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3 class="step-title">Transform Your Life with AI</h3>
+          <p class="step-desc">Stack your skills, complete your track, earn your certificate — and watch AI save you hours every week, unlock new income, and give you the edge you deserve in work and family life.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="proof-section">
+    <div class="section-inner">
+      <div class="section-header fade-in" style="text-align:center;">
+        <div class="section-tag">💛 Real mom wins</div>
+        <h2 class="section-title">Moms are already thriving with AI</h2>
+        <p class="section-subtitle" style="margin: 0 auto;">Don't take our word for it. Here's what real moms are saying about what MomPrompt helped them build.</p>
+      </div>
+      <div class="proof-numbers fade-in">
+        <div class="proof-number-card">
+          <div class="proof-number-value">12K+</div>
+          <div class="proof-number-label">Moms enrolled</div>
+        </div>
+        <div class="proof-number-card">
+          <div class="proof-number-value">94%</div>
+          <div class="proof-number-label">Complete their first track</div>
+        </div>
+        <div class="proof-number-card">
+          <div class="proof-number-value">3.2 hrs</div>
+          <div class="proof-number-label">Saved per week on average</div>
+        </div>
+        <div class="proof-number-card">
+          <div class="proof-number-value">$840</div>
+          <div class="proof-number-label">Avg. first-month side hustle income</div>
+        </div>
+      </div>
+      <div class="proof-grid fade-in">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">I went from zero AI knowledge to landing two freelance writing clients in 6 weeks. The Side Hustle Track is pure gold. MomPrompt paid for itself in week one.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:#f3ecff;">👩‍💼</div>
+            <div>
+              <div class="author-name">Rachel M.</div>
+              <div class="author-role">Mom of 2, Freelance Writer · Chicago</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">The Nap Time Lessons are literally genius. I learn while my baby naps. In three weeks I automated my entire household budgeting and now have an extra 5 hours a week back.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:#fff8ed;">👩‍🍼</div>
+            <div>
+              <div class="author-name">Priya K.</div>
+              <div class="author-role">New mom, Marketing Manager · London</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">The community is honestly the best part. These women are so encouraging and we share prompts, wins, and tips every day. I've never felt so supported while learning tech.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:#f0fdf4;">👩‍💻</div>
+            <div>
+              <div class="author-name">Jasmine T.</div>
+              <div class="author-role">Homeschool mom, AI enthusiast · Austin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <section class="cta-section" id="join">
+    <div class="cta-inner">
+      <h2>Ready to unlock your AI superpower? 🚀</h2>
+      <p>Join 12,000+ moms who are saving time, earning income, and building confidence with AI — one tiny lesson at a time. Start free today.</p>
+      <form class="cta-form" id="cta-form">
+        <input type="email" placeholder="Your email address" required />
+        <button type="submit">Join Free Now ✨</button>
+      </form>
+      <p class="cta-note">🔒 Free forever tier available. No credit card needed. Join in 30 seconds.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <a href="#" class="logo footer-logo" style="text-decoration:none;">
+            <div class="logo-mark">✨</div>
+            <span class="logo-text">MomPrompt</span>
+          </a>
+          <p class="footer-tagline">Your AI superpower starts here. Built for real moms, in real life.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Platform</h4>
+            <a href="#">Nap Time Lessons</a>
+            <a href="#">Skill Tracks</a>
+            <a href="#">AI Playbooks</a>
+            <a href="#">AI Playground</a>
+          </div>
+          <div class="footer-col">
+            <h4>Community</h4>
+            <a href="#">MomPrompt Circle</a>
+            <a href="#">Weekly AI Drop</a>
+            <a href="#">Success Stories</a>
+            <a href="#">Events</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span class="year"></span> MomPrompt. All rights reserved.</p>
+        <p class="powered-by">Powered by <a href="https://madmantra.com" target="_blank" rel="noopener">MadMantra</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    document.querySelectorAll('.year').forEach(e => e.textContent = new Date().getFullYear());
+  </script>
+
+  <script>
+    document.querySelectorAll('form').forEach(function(form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var email = form.querySelector('input[type="email"]').value;
+        fetch('https://api.madmantra.app/api/landing/momprompt/signup', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({email: email})
+        }).then(function() {
+          form.innerHTML = '<p style="padding:12px;color:green;font-weight:600">Thanks! We will be in touch.</p>';
+        });
+      });
+    });
+  </script>
+
+  <script>
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach((el, i) => {
+      el.style.transitionDelay = (i % 3) * 0.1 + 's';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
